@@ -1,0 +1,12 @@
+.env
+.venv/
+__pycache__/
+*.egg-info/
+*.pyc
+out/
+.DS_Store
+.gcp/
+.claude/
+
+.pytest_cache/
+.ruff_cache/

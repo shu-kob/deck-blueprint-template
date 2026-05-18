@@ -1,0 +1,41 @@
+[project]
+name = "deck-blueprint-template"
+version = "0.1.0"
+description = "決定論×確率論で LT スライドを組み立てる MVP CLI テンプレート"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "click>=8.1.7",
+    "pydantic>=2.7.0",
+    "python-dotenv>=1.0.1",
+    "google-api-python-client>=2.140.0",
+    "google-auth>=2.32.0",
+    "google-genai>=0.5.0",
+    "google-cloud-storage>=2.18.0",
+    "pillow>=10.4.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.0",
+    "pytest-mock>=3.14.0",
+    "ruff>=0.6.0",
+]
+
+[project.scripts]
+slide-toil = "slide_toil.cli:main"
+
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
